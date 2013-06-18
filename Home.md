@@ -1,1 +1,1 @@
-Welcome to the openboxes wiki!
+Welcome to the OpenBoxes wiki!
