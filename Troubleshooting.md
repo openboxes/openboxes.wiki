@@ -1,0 +1,1 @@
+If you have any issues with installing (or using) OpenBoxes, please send an email to justin at openboxes dot com.  We will document all installation issues here, linking to relevant issue where necessary.
