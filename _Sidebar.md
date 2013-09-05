@@ -1,1 +1,1 @@
-* [Installation](Installation.md)
+* [Installation](wiki/Installation)
