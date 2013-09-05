@@ -1,1 +1,1 @@
-* [New link](google.com)
+* [Installation]
