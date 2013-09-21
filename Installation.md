@@ -17,6 +17,7 @@
 * Grant permissions to new database user 
 * Configure runtime properties (openboxes-config.properties)
 * Copy WAR file to Tomcat
+* Configure Tomcat
 * Start Tomcat
 * Watch the Tomcat logs during startup
 * Open application using Chrome browser 
