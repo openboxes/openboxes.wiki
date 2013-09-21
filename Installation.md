@@ -214,5 +214,5 @@ Starting Quartz Scheduler in QuartzFactoryBean
 Server running. Browse to http://localhost:8080/openboxes
 ```
 
-### 9. Open application in Chrome
+### 10. Open application in Chrome
 [http://localhost:8080/openboxes](http://localhost:8080/openboxes)
