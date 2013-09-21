@@ -92,13 +92,21 @@ NOTE: Documentation for each available configuration will be provided soon.
 ```
 $ cp openboxes.war $TOMCAT_HOME/webapps/openboxes.war
 ```
+#### 7. Configure Tomcat
+You will likely encounter OutOfMemoryErrors with Tomcat's default memory settings.  Therefore, I usually add a file (`TOMCAT_HOME/bin/setenv.sh`) that is invoked by the Tomcat startup script and is used to control the amount of memory allocated to your instance of Tomcat.
 
-#### 7. Start Tomcat
+A very basic `setenv.sh` will look like this:  
+```
+export CATALINA_OPTS="-Xms512m -Xmx512m -XX:MaxPermSize=256m"
+```
+You may be able to get away with using 256m as the max heap size, but 512m is a good setting, even for production environments.  Using more memory will allow you to cache more data, but does not always result in a better performing application.  So there's no need in getting carried away.  We've been using about 1024m in production for over a year and that suits us fine.    
+
+#### 8. Start Tomcat
 ```
 $ sudo service tomcat6 start
 ```
 
-#### 8. Watch the Tomcat logs during startup
+#### 9. Watch the Tomcat logs during startup
 The log file should look something like this:
 ```
 Using Java at: /usr/lib/jvm/java-6-openjdk-amd64
