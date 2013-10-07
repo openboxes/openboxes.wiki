@@ -71,7 +71,9 @@ mail.error.appender=dynamic
 
 # Miscellaneous application settings
 inventoryBrowser.quickCategories=ARVs,MEDICAL SUPPLIES,FOOD,EQUIPMENT,MEDICINE
-openboxes.loginLocation.requiredActivities = ["MANAGE_INVENTORY"]
+
+# The following property seems to be causing issues, so comment it out to use the system default
+#openboxes.loginLocation.requiredActivities = ["MANAGE_INVENTORY"]
 
 # Google Product Search
 #google.api.key=<Google API key>
