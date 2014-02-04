@@ -30,8 +30,10 @@
 * Download and install an SMTP Server (runs over `localhost:25` by default)
 
 #### 2. Download latest release
+Go to the the "latest" release page and download the WAR file associated with the latest release.
+https://github.com/PIH/openboxes/releases/latest
 ```
-$ wget https://github.com/PIH/openboxes/releases/download/0.6.0/openboxes.war
+$ wget https://github.com/PIH/openboxes/releases/download/v0.6.2/openboxes.war
 ```
 
 #### 3. Create database 
