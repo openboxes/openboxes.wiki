@@ -6,6 +6,6 @@
 * [Releases](wiki/Releases)
 * Upgrade
 * Features 
-* Configuration
-* Screenshots
+* [Configuration](wiki/Configuration)
+* [Screenshots](http://openboxes.com/screenshots.html)
 * User Guide 
