@@ -30,10 +30,12 @@
 * Download and install an SMTP Server (runs over `localhost:25` by default)
 
 #### 2. Download latest release
-Go to the the "latest" release page and download the WAR file associated with the latest release.
-https://github.com/PIH/openboxes/releases/latest
+* Go to the the "latest" release page (https://github.com/openboxes/openboxes/releases/latest)
+* Download the WAR file associated with the latest release.
+
+If you wanted to do this from the shell use wget with the following URL to get the latest WAR file.
 ```
-$ wget https://github.com/PIH/openboxes/releases/download/v0.6.2/openboxes.war
+$ wget https://github.com/openboxes/openboxes/releases/download/v0.6.6/openboxes.war
 ```
 
 #### 3. Create database 
@@ -48,7 +50,7 @@ mysql -u root -p -e 'grant all on openboxes.* to 'openboxes'@'localhost' identif
 NOTE: For security reasons, you might want to set a different password.  These values should be used in the `dataSource.username` and `dataSource.password` configuration properties in `openboxes-config.properties`.
 
 #### 5. Configure application properties
-Download the sample external configuration properties file ([openboxes-config.properties](https://github.com/PIH/openboxes/blob/master/deploy/openboxes-config.properties)) and save it under `$HOME/.grails/openboxes-config.properties` where $HOME is the Tomcat users home directory.
+Download the sample external configuration properties file ([openboxes-config.properties](https://github.com/openboxes/openboxes/blob/master/deploy/openboxes-config.properties)) and save it under `$HOME/.grails/openboxes-config.properties` where $HOME is the Tomcat users home directory.
 
 Here's another example of the openboxes-config.properties file:
 ```
