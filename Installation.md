@@ -22,6 +22,9 @@
 * Watch the Tomcat logs during startup
 * Open application using Chrome browser 
 
+## Troubleshooting
+If you encounter any issues, please check the [Troubleshooting](Troubleshooting) page. If you still cannot resolve your issue please submit a detailed bug report to support@openboxes.com.
+
 ## Full Instructions 
 
 ### 1. Install Pre-requisites
