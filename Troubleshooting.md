@@ -1,8 +1,7 @@
 If you have any issues with installing (or using) OpenBoxes, please send an email to support@openboxes.com.  We will document all installation issues here, linking to relevant issue where necessary.
 
 ## Error executing git describe
-
-### Error Message
+[https://github.com/openboxes/openboxes/issues/30](https://github.com/openboxes/openboxes/issues/30)
 ```
 grails.mail.enabled: 'false'
 2015-03-12 18:45:58,335 [main] INFO cfg.Environment - Hibernate 3.3.1.GA
@@ -21,8 +20,8 @@ java.io.IOException: Cannot run program "git": CreateProcess error=2, The system
 
 
 ## InvalidDataAccessResourceUsageException: could not execute query
+[https://github.com/openboxes/openboxes/issues/26](https://github.com/openboxes/openboxes/issues/26)
 During initial installation, app throws "InvalidDataAccessResourceUsageException: could not execute query; SQL [select product0_.id  from product product0_ where product0_.product_code is null or product0_.product_code='']
-### Error Message:
 ```
 org.quartz.JobExecutionException: org.springframework.dao.InvalidDataAccessResourceUsageException: could not execute query; SQL [select product0_.id as id39_, product0_.version as version39_, product0_.active as active39_, product0_.brand_name as brand4_39_, product0_.category_id as category5_39_, product0_.cold_chain as cold6_39_, product0_.controlled_substance as controlled7_39_, product0_.created_by_id as created8_39_, product0_.date_created as date9_39_, product0_.default_uom_id as default10_39_, product0_.description as descrip11_39_, product0_.essential as essential39_, product0_.hazardous_material as hazardous13_39_, product0_.last_updated as last14_39_, product0_.lot_control as lot15_39_, product0_.manufacturer as manufac16_39_, product0_.manufacturer_code as manufac17_39_, product0_.manufacturer_name as manufac18_39_, product0_.model_number as model19_39_, product0_.name as name39_, product0_.ndc as ndc39_, product0_.package_size as package22_39_, product0_.price_per_unit as price23_39_, product0_.product_code as product24_39_, product0_.reconditioned as recondi25_39_, product0_.serialized as serialized39_, product0_.unit_of_measure as unit27_39_, product0_.upc as upc39_, product0_.updated_by_id as updated29_39_, product0_.vendor as vendor39_, product0_.vendor_code as vendor31_39_, product0_.vendor_name as vendor32_39_ from product product0_ where product0_.product_code is null or product0_.product_code='']; nested exception is org.hibernate.exception.SQLGrammarException: could not execute query [See nested exception: org.springframework.dao.InvalidDataAccessResourceUsageException: could not execute query; SQL [select product0_.id as id39_, product0_.version as version39_, product0_.active as active39_, product0_.brand_name as brand4_39_, product0_.category_id as category5_39_, product0_.cold_chain as cold6_39_, product0_.controlled_substance as controlled7_39_, product0_.created_by_id as created8_39_, product0_.date_created as date9_39_, product0_.default_uom_id as default10_39_, product0_.description as descrip11_39_, product0_.essential as essential39_, product0_.hazardous_material as hazardous13_39_, product0_.last_updated as last14_39_, product0_.lot_control as lot15_39_, product0_.manufacturer as manufac16_39_, product0_.manufacturer_code as manufac17_39_, product0_.manufacturer_name as manufac18_39_, product0_.model_number as model19_39_, product0_.name as name39_, product0_.ndc as ndc39_, product0_.package_size as package22_39_, product0_.price_per_unit as price23_39_, product0_.product_code as product24_39_, product0_.reconditioned as recondi25_39_, product0_.serialized as serialized39_, product0_.unit_of_measure as unit27_39_, product0_.upc as upc39_, product0_.updated_by_id as updated29_39_, product0_.vendor as vendor39_, product0_.vendor_code as vendor31_39_, product0_.vendor_name as vendor32_39_ from product product0_ where product0_.product_code is null or product0_.product_code='']; nested exception is org.hibernate.exception.SQLGrammarException: could not execute query]
 at grails.plugin.quartz2.GrailsArtefactJob.execute(GrailsArtefactJob.java:66)
@@ -47,8 +46,6 @@ before killing the process
 ```
 
 ## Migration failed for change set 0.5.x/alter-table-engine-innodb.xml::1351380063409::jmiranda:
-
-### Error Message
 ```
 2015-03-12 22:52:04,253 [main] ERROR context.GrailsContextLoader - Error executing bootstraps: liquibase.exception.MigrationFailedException: Migration failed for change set 0.5.x/alter-table-engine-innodb.xml::1351380063409::jmiranda:
 Caused by: liquibase.exception.JDBCException: Error executing SQL ALTER TABLE `fulfillment` ENGINE=InnoDB
@@ -58,17 +55,12 @@ This is a bug - please email support@openboxes.com.
 
 
 ## liquibase.exception.LockException: Could not acquire change log lock
-
-### Error Message
-
+```
 org.codehaus.groovy.runtime.InvokerInvocationException: liquibase.exception.LockException: Could not acquire change log lock. Currently locked by Hemanthkumar (192.168.0.127) since 3/12/15 6:11 PM
 at grails.util.Environment.evaluateEnvironmentSpecificBlock(Environment.java:251)
+```
 
-so liquibase is a plugin that is used to create the database tables
-when you first start the application it needs to create ALL tables so it takes a few minutes
-if you CTRL-C during the liquibase updates
-then the application cannot start up until the liquibase database lock has been removed
-so log into mysql
+Liquibase is a plugin that is used to create the database tables. When you first boot up the application it needs to create ALL database tables, which ends up taking a few minutes. You'll encounter this issue if the application is interrupted before the database changelog lock has been related by Liquibase.
 
 ### Solution
 Check to see if there's a database changelog lock
@@ -85,15 +77,13 @@ grails run-app
 ```
 
 ## Unable to load specified config location classpath:openboxes-config.groovy
-### Error Message
 ```
 Unable to load specified config location classpath:openboxes-config.groovy : class path resource [openboxes-config.groovy] cannot be opened because it does not exist
 Unable to load specified config location classpath:openboxes-config.properties : class path resource [openboxes-config.properties] cannot be opened because it does not exist
 Unable to load specified config location file:/home/jmiranda/.grails/openboxes-config.groovy : /home/jmiranda/.grails/openboxes-config.groovy (The system cannot find the file specified)
 ```
-
 ### Solution 
-If there are only three (3) "Unable to load specified config location ... " then you can safely ignore this message. However, if you see four (4) of these message, then you haven't configured `openboxes-config.properties` file yet (see Installation Instructions).
+There are four (4) possible configuration file locations defined in Config.groovy. If there are only three (3) "Unable to load specified config location ... " messages then you can safely ignore this error. However, if you see four (4) of these message, then you haven't configured `openboxes-config.properties` file yet (see Installation Instructions).
 
 Config.groovy
 ```
