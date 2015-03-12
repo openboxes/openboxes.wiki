@@ -1,16 +1,16 @@
-### Supported Platforms
+## Supported Platforms
 * Ubuntu 11.04+
 * Mac 10.6+
 * Windows (whatever)
 
-### System Requirements
+## System Requirements
 * Chrome
 * Java 6+
 * Tomcat 6+
 * MySQL 5.1+
 * SMTP server [optional]
 
-### Basic Instructions
+## Basic Instructions
 1. Install pre-requisites
 * Download latest release
 * Create new database in MySQL
@@ -22,14 +22,16 @@
 * Watch the Tomcat logs during startup
 * Open application using Chrome browser 
 
-#### 1. Install Pre-requisites
+## Full Instructions 
+
+### 1. Install Pre-requisites
 * Download and install Chrome Browser (currently using `Version 29.0.1547.57`)
 * Download and install Java 6+
 * Download and install Tomcat 6+
 * Download and install MySQL 5.5+
 * Download and install an SMTP Server (runs over `localhost:25` by default)
 
-#### 2. Download latest release
+### 2. Download latest release
 * Go to the the "latest" release page (https://github.com/openboxes/openboxes/releases/latest)
 * Download the WAR file associated with the latest release.
 
@@ -38,7 +40,7 @@ If you wanted to do this from the shell use wget with the following URL to get t
 $ wget https://github.com/openboxes/openboxes/releases/download/v0.6.6/openboxes.war
 ```
 
-#### 3. Create database 
+### 3. Create database 
 ```
 $ mysql -u root -p -e 'create database openboxes default charset utf8;'
 ```
@@ -49,7 +51,7 @@ mysql -u root -p -e 'grant all on openboxes.* to 'openboxes'@'localhost' identif
 ```
 NOTE: For security reasons, you might want to set a different password.  These values should be used in the `dataSource.username` and `dataSource.password` configuration properties in `openboxes-config.properties`.
 
-#### 5. Configure application properties
+### 5. Configure application properties
 Download the sample external configuration properties file ([openboxes-config.properties](https://github.com/openboxes/openboxes/blob/master/deploy/openboxes-config.properties)) and save it under `$HOME/.grails/openboxes-config.properties` where $HOME is the Tomcat users home directory.
 
 Here's another example of the openboxes-config.properties file:
@@ -95,11 +97,11 @@ inventoryBrowser.quickCategories=ARVs,MEDICAL SUPPLIES,FOOD,EQUIPMENT,MEDICINE
 ```
 NOTE: Documentation for each available configuration will be provided soon.
 
-#### 6. Copy release to Tomcat
+### 6. Copy release to Tomcat
 ```
 $ cp openboxes.war $TOMCAT_HOME/webapps/openboxes.war
 ```
-#### 7. Configure Tomcat
+### 7. Configure Tomcat
 You will likely encounter OutOfMemoryErrors with Tomcat's default memory settings.  Therefore, I usually add a file (`TOMCAT_HOME/bin/setenv.sh`) that is invoked by the Tomcat startup script and is used to control the amount of memory allocated to your instance of Tomcat.
 
 A very basic `setenv.sh` will look like this:  
@@ -108,12 +110,12 @@ export CATALINA_OPTS="-Xms512m -Xmx512m -XX:MaxPermSize=256m"
 ```
 You may be able to get away with using 256m as the max heap size, but 512m is a good setting, even for production environments.  Using more memory will allow you to cache more data, but does not always result in a better performing application.  So there's no need in getting carried away.  We've been using about 1024m in production for over a year and that suits us fine.    
 
-#### 8. Start Tomcat
+### 8. Start Tomcat
 ```
 $ sudo service tomcat6 start
 ```
 
-#### 9. Watch the Tomcat logs during startup
+### 9. Watch the Tomcat logs during startup
 The log file should look something like this:
 ```
 Using Java at: /usr/lib/jvm/java-6-openjdk-amd64
@@ -223,3 +225,7 @@ Server running. Browse to http://localhost:8080/openboxes
 
 ### 10. Open application in Chrome
 [http://localhost:8080/openboxes](http://localhost:8080/openboxes)
+
+Default Credentials
+`admin` : `password`
+`manager : `password`
