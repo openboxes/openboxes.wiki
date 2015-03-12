@@ -227,5 +227,5 @@ Server running. Browse to http://localhost:8080/openboxes
 [http://localhost:8080/openboxes](http://localhost:8080/openboxes)
 
 Default Credentials
-`admin` : `password`
-`manager : `password`
+* Administrator (`admin` : `password`)
+* Warehouse Manager (`manager` : `password`)
