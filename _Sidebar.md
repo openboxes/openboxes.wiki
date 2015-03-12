@@ -1,11 +1,11 @@
 ### Getting Started
-* [Installation](wiki/Installation)
-* [Troubleshooting](wiki/Troubleshooting)
+* [Installation](Installation)
+* [Troubleshooting](Troubleshooting)
 
 ### Coming Soon
-* [Releases](wiki/Releases)
+* [Releases](Releases)
 * Upgrade
 * Features 
-* [Configuration](wiki/Configuration)
+* [Configuration](Configuration)
 * [Screenshots](http://openboxes.com/screenshots.html)
 * User Guide 
