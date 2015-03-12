@@ -8,7 +8,7 @@ grails.mail.enabled: 'false'
 2015-03-12 18:45:58,350 [main] INFO cfg.Environment - hibernate.properties not found
 2015-03-12 18:45:58,355 [main] INFO cfg.Environment - Bytecode provider name : javassist
 2015-03-12 18:45:58,370 [main] INFO cfg.Environment - using JDK 1.4 java.sql.Timestamp handling
-[copy] Copying 1 file to C:\Users\Hemanth kumar.P\.grails\1.3.7\projects\openboxes-master
+[copy] Copying 1 file to /home/jmiranda.grails/1.3.7/projects/openboxes
 2015-03-12 18:46:09,857 [main] INFO warehouse._Events - Setting build date, build number, and revision number ...
 2015-03-12 18:46:09,869 [main] ERROR warehouse._Events - Error executing git describe 
 java.io.IOException: Cannot run program "git": CreateProcess error=2, The system cannot find the file specified
@@ -56,7 +56,7 @@ This is a bug - please email support@openboxes.com.
 
 ## liquibase.exception.LockException: Could not acquire change log lock
 ```
-org.codehaus.groovy.runtime.InvokerInvocationException: liquibase.exception.LockException: Could not acquire change log lock. Currently locked by Hemanthkumar (192.168.0.127) since 3/12/15 6:11 PM
+org.codehaus.groovy.runtime.InvokerInvocationException: liquibase.exception.LockException: Could not acquire change log lock. Currently locked by jmiranda (192.168.1.1) since 3/12/15 6:11 PM
 at grails.util.Environment.evaluateEnvironmentSpecificBlock(Environment.java:251)
 ```
 
